@@ -4,7 +4,12 @@
   user,
   hostname,
   ...
-}: {
+}: let
+  pyrekordbox = pkgs.python3Packages.callPackage ../../pkgs/pyrekordbox.nix {};
+  rekordbox-edit = pkgs.python3Packages.callPackage ../../pkgs/rekordbox-edit.nix {
+    inherit pyrekordbox;
+  };
+in {
   imports = [
     ../../modules/users/andrian
   ];
@@ -78,6 +83,7 @@
     nixd
     nmap
     python3
+    rekordbox-edit
     rustc
     rustfmt
     shellcheck
@@ -115,9 +121,11 @@
       "keepingyouawake"
       "keka"
       "lm-studio"
+      "obs"
       "obsidian"
-      "openmw"
+      # "openmw"
       "orbstack"
+      "retroarch"
       "sonic-pi"
       "spotify"
       "stremio"
